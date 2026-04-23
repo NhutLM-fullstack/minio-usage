@@ -36,3 +36,5 @@ build/
 .gitattributes
 mvnw
 mvnw.cmd
+
+maven-wrapper.properties
