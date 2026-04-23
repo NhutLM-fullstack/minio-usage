@@ -1,0 +1,25 @@
+#services:
+#  sqlserver:
+#    image: 'mcr.microsoft.com/mssql/server:latest'
+#    environment:
+#      - 'ACCEPT_EULA=yes'
+#      - 'MSSQL_PID=express'
+#      - 'MSSQL_SA_PASSWORD=verYs3cret'
+#    ports:
+#      - '1433'
+
+services:
+  minio:
+    image: minio/minio:latest
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin123
+    volumes:
+      - minio_data:/data
+    command: server /data --console-address ":9001"
+
+volumes:
+  minio_data:
